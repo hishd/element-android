@@ -75,7 +75,6 @@ class FtueAuthCombinedRegisterFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupSubmitButton()
-        views.createAccountRoot.realignPercentagesToParent()
         views.editServerButton.isVisible = false
         views.createAccountPasswordInput.setOnImeDoneListener {
             if (canSubmit(views.createAccountInput.content(), views.createAccountPasswordInput.content())) {
@@ -91,6 +90,9 @@ class FtueAuthCombinedRegisterFragment :
         views.createAccountInput.setOnFocusLostListener(viewLifecycleOwner) {
             viewModel.handle(OnboardingAction.UserNameEnteredAction.Registration(views.createAccountInput.content()))
         }
+
+        // TODO: Remove the server selection from this screen, it is not needed anymore as it is statically set in config.xml
+        views.serverSelectionContainer.isVisible = false
     }
 
     private fun canSubmit(account: CharSequence, password: CharSequence): Boolean {

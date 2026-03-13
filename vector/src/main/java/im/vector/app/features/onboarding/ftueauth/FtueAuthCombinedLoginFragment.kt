@@ -64,6 +64,9 @@ class FtueAuthCombinedLoginFragment :
             viewModel.handle(OnboardingAction.UserNameEnteredAction.Login(views.loginInput.content()))
         }
         views.loginForgotPassword.debouncedClicks { viewModel.handle(OnboardingAction.PostViewEvent(OnboardingViewEvents.OnForgetPasswordClicked)) }
+
+        // TODO: Remove the server selection from this screen, it is not needed anymore as it is statically set in config.xml
+        views.serverSelectionContainer.isVisible = false
     }
 
     private fun setupSubmitButton() {
