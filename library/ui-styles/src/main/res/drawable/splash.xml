@@ -4,7 +4,9 @@
     android:opacity="opaque">
 
     <!-- Background color -->
-    <item android:drawable="?colorPrimary" />
+    <item>
+        <color android:color="#066446" />
+    </item>
 
     <!-- Centered logo -->
     <item>
