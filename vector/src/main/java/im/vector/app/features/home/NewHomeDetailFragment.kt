@@ -219,7 +219,7 @@ class NewHomeDetailFragment :
 
     private fun showFABs() {
         views.newLayoutCreateChatButton.show()
-        views.newLayoutOpenSpacesButton.show()
+        views.newLayoutOpenSpacesButton.hide()
     }
 
     private fun setCurrentSpace(spaceId: String?) {
