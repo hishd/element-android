@@ -80,17 +80,16 @@ class VectorSettingsLabsFragment :
         }
 
         findPreference<VectorSwitchPreference>(VectorPreferences.SETTINGS_LABS_NEW_APP_LAYOUT_KEY)?.let { pref ->
-            pref.isVisible = vectorFeatures.isNewAppLayoutFeatureEnabled()
-
             pref.onPreferenceClickListener = Preference.OnPreferenceClickListener {
                 onNewLayoutPreferenceClicked()
                 true
             }
         }
 
-        findPreference<VectorSwitchPreference>(VectorPreferences.SETTINGS_LABS_VOICE_BROADCAST_KEY)?.let { pref ->
+        findPreference<VectorSwitchPreference>(VectorPreferences.SETTINGS_LABS_VOICE_BROADCAST_KEY)?.let {
+//            pref ->
             // Voice Broadcast recording is not available on Android < 10
-            pref.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && vectorFeatures.isVoiceBroadcastEnabled()
+//            pref.isVisible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && vectorFeatures.isVoiceBroadcastEnabled()
         }
 
         configureUnreadNotificationsAsTabPreference()
