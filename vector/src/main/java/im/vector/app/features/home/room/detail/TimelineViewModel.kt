@@ -835,14 +835,14 @@ class TimelineViewModel @AssistedInject constructor(
             else -> {
                 when (itemId) {
                     R.id.timeline_setting -> true
-                    R.id.invite -> state.canInvite
-                    R.id.open_matrix_apps -> true
+                    R.id.invite -> false
+                    R.id.open_matrix_apps -> false
                     R.id.voice_call -> state.isCallOptionAvailable() || state.hasActiveElementCallWidget()
                     R.id.video_call -> state.isCallOptionAvailable() || state.jitsiState.confId == null || state.jitsiState.hasJoined
                     // Show Join conference button only if there is an active conf id not joined. Otherwise fallback to default video disabled. ^
                     R.id.join_conference -> !state.isCallOptionAvailable() && state.jitsiState.confId != null && !state.jitsiState.hasJoined
                     R.id.search -> state.isSearchAvailable()
-                    R.id.menu_timeline_thread_list -> vectorPreferences.areThreadMessagesEnabled()
+                    R.id.menu_timeline_thread_list -> false
                     R.id.dev_tools -> vectorPreferences.developerMode()
                     else -> false
                 }
