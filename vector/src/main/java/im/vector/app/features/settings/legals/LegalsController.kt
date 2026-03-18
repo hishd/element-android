@@ -37,9 +37,9 @@ class LegalsController @Inject constructor(
 
     override fun buildModels(data: LegalsState) {
         buildAppSection()
-        buildHomeserverSection(data)
-        buildIdentityServerSection(data)
-        buildThirdPartyNotices()
+//        buildHomeserverSection(data)
+//        buildIdentityServerSection(data)
+//        buildThirdPartyNotices()
     }
 
     private fun buildAppSection() {
