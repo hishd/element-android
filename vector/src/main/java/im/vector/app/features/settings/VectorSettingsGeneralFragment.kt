@@ -198,7 +198,7 @@ class VectorSettingsGeneralFragment :
 
         // Manage 3Pid
         // Hide the preference if 3pids can not be updated
-        mManage3pidsPreference.isVisible = homeServerCapabilities.canChange3pid
+        mManage3pidsPreference.isVisible = false
 
         val openDiscoveryScreenPreferenceClickListener = Preference.OnPreferenceClickListener {
             (requireActivity() as VectorSettingsActivity).navigateTo(

@@ -22,6 +22,7 @@
             android:title="@string/settings_password" />
 
         <im.vector.app.core.preference.VectorPreference
+            app:isPreferenceVisible="false"
             android:key="SETTINGS_EMAILS_AND_PHONE_NUMBERS_PREFERENCE_KEY"
             android:summary="@string/settings_emails_and_phone_numbers_summary"
             android:title="@string/settings_emails_and_phone_numbers_title"
