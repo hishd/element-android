@@ -35,6 +35,7 @@
             app:layout_constraintTop_toBottomOf="@id/title" />
 
         <TextView
+            android:visibility="gone"
             android:id="@+id/learn_more"
             style="@style/Widget.Vector.TextView.Subtitle"
             android:layout_width="wrap_content"
