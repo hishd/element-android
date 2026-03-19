@@ -16,6 +16,7 @@ import com.airbnb.mvrx.withState
 import dagger.hilt.android.AndroidEntryPoint
 import im.vector.app.core.extensions.setTextOrHide
 import im.vector.app.core.platform.VectorBaseFragment
+import im.vector.app.core.utils.copyToClipboard
 import im.vector.app.core.utils.PERMISSIONS_FOR_TAKING_PHOTO
 import im.vector.app.core.utils.checkPermissions
 import im.vector.app.core.utils.registerForPermissionsResult
@@ -57,6 +58,12 @@ class ShowUserCodeFragment :
         views.showUserCodeShareButton.debouncedClicks {
             sharedViewModel.handle(UserCodeActions.ShareByText)
         }
+        views.showUserCodeCardQrCodeContainer.debouncedClicks {
+            copyUserIdToClipboard()
+        }
+        views.showUserCodeQRImage.debouncedClicks {
+            copyUserIdToClipboard()
+        }
 
         sharedViewModel.observeViewEvents {
             if (it is UserCodeShareViewEvents.SharePlainText) {
@@ -73,6 +80,12 @@ class ShowUserCodeFragment :
 
     private fun doOpenQRCodeScanner() {
         sharedViewModel.handle(UserCodeActions.SwitchMode(UserCodeState.Mode.SCAN))
+    }
+
+    private fun copyUserIdToClipboard() {
+        withState(sharedViewModel) { state ->
+            state.matrixItem?.id?.let { copyToClipboard(requireContext(), it) }
+        }
     }
 
     override fun invalidate() = withState(sharedViewModel) { state ->

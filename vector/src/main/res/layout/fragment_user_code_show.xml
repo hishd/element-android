@@ -38,6 +38,7 @@
             app:layout_constraintWidth_percent="0.8">
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_marginBottom="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
@@ -80,6 +81,7 @@
                 <!--                tools:src="@color/vctr_header_panel_background_black" />-->
 
                 <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/showUserCodeCardQrCodeContainer"
                     android:layout_width="200dp"
                     android:layout_height="200dp"
                     android:layout_marginTop="16dp"
@@ -100,6 +102,16 @@
                         tools:src="@drawable/ic_qr_code_add" />
 
                 </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Tap to Copy User ID"
+                    android:textColor="?vctr_content_tertiary"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/showUserCodeCardQrCodeContainer" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
