@@ -37,7 +37,7 @@ object ConfigurationModule {
         return when (config) {
             Analytics.Disabled -> AnalyticsConfig(isEnabled = false, "", "", "", "", "")
             is Analytics.Enabled -> AnalyticsConfig(
-                    isEnabled = true,
+                    isEnabled = false,
                     postHogHost = config.postHogHost,
                     postHogApiKey = config.postHogApiKey,
                     policyLink = config.policyLink,
