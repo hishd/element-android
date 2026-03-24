@@ -78,7 +78,7 @@
                 android:padding="8dp"
                 android:text="@string/send_bug_report"
                 android:visibility="gone"
-                tools:visibility="visible" />
+                tools:visibility="gone" />
         </LinearLayout>
 
     </LinearLayout>

@@ -83,7 +83,7 @@ class VectorSettingsNotificationsTroubleshootFragment :
                 when (troubleshootTestManager.diagStatus) {
                     TroubleshootTest.TestStatus.NOT_STARTED -> {
                         views.toubleshootSummDescription.text = null
-                        views.troubleshootSummButton.visibility = View.GONE
+//                        views.troubleshootSummButton.visibility = View.GONE
                         views.troubleshootRunButton.visibility = View.VISIBLE
                     }
                     TroubleshootTest.TestStatus.RUNNING,
@@ -95,7 +95,7 @@ class VectorSettingsNotificationsTroubleshootFragment :
                                 currentTestIndex,
                                 size
                         )
-                        views.troubleshootSummButton.visibility = View.GONE
+//                        views.troubleshootSummButton.visibility = View.GONE
                         views.troubleshootRunButton.visibility = View.GONE
                     }
                     TroubleshootTest.TestStatus.FAILED -> {
@@ -106,12 +106,12 @@ class VectorSettingsNotificationsTroubleshootFragment :
                         } else {
                             views.toubleshootSummDescription.text = getString(CommonStrings.settings_troubleshoot_diagnostic_failure_status_no_quickfix)
                         }
-                        views.troubleshootSummButton.visibility = View.VISIBLE
+//                        views.troubleshootSummButton.visibility = View.VISIBLE
                         views.troubleshootRunButton.visibility = View.VISIBLE
                     }
                     TroubleshootTest.TestStatus.SUCCESS -> {
                         views.toubleshootSummDescription.text = getString(CommonStrings.settings_troubleshoot_diagnostic_success_status)
-                        views.troubleshootSummButton.visibility = View.VISIBLE
+//                        views.troubleshootSummButton.visibility = View.VISIBLE
                         views.troubleshootRunButton.visibility = View.VISIBLE
                     }
                 }
