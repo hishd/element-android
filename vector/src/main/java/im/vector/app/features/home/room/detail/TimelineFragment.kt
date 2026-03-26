@@ -100,7 +100,6 @@ import im.vector.app.core.utils.safeStartActivity
 import im.vector.app.core.utils.saveMedia
 import im.vector.app.core.utils.shareMedia
 import im.vector.app.core.utils.shareText
-import im.vector.app.core.utils.startInstallFromSourceIntent
 import im.vector.app.core.utils.toast
 import im.vector.app.databinding.DialogReportContentBinding
 import im.vector.app.databinding.FragmentTimelineBinding
@@ -613,7 +612,7 @@ class TimelineFragment :
 
     private fun startOpenFileIntent(action: RoomDetailViewEvents.OpenFile) {
         if (action.mimeType == MimeTypes.Apk) {
-            installApk(action)
+            showDialogWithMessage("The application does not have permission to install files.")
         } else {
             openFile(action)
         }
@@ -626,20 +625,6 @@ class TimelineFragment :
         }
 
         requireActivity().safeStartActivity(intent)
-    }
-
-    private fun installApk(action: RoomDetailViewEvents.OpenFile) {
-        val safeContext = context ?: return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            if (!safeContext.packageManager.canRequestPackageInstalls()) {
-                timelineViewModel.pendingEvent = action
-                startInstallFromSourceIntent(safeContext, installApkActivityResultLauncher)
-            } else {
-                openFile(action)
-            }
-        } else {
-            openFile(action)
-        }
     }
 
     private val installApkActivityResultLauncher = registerStartForActivityResult { activityResult ->
