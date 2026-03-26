@@ -154,10 +154,10 @@ android {
 
         // `develop` branch will have version code from timestamp, to ensure each build from CI has a incremented versionCode.
         // Other branches (main, features, etc.) will have version code based on application version.
-        versionCode project.getVersionCode()
+        versionCode 1
 
         // Required for sonar analysis
-        versionName "${versionMajor}.${versionMinor}.${versionPatch}-sonar"
+        versionName "1.0.0"
 
         // Generate a random app task affinity
         manifestPlaceholders = [appTaskAffinitySuffix: "H_${gitRevision()}"]
@@ -170,7 +170,7 @@ android {
 
         // Keep abiFilter for the universalApk
         ndk {
-            abiFilters "armeabi-v7a", "x86", 'arm64-v8a', 'x86_64'
+            abiFilters 'arm64-v8a'
         }
 
         // Ref: https://developer.android.com/studio/build/configure-apk-splits.html
@@ -187,7 +187,7 @@ android {
                 reset()
 
                 // Specifies a list of ABIs that Gradle should create APKs for.
-                include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
+                include "arm64-v8a"
 
                 // Generate a universal APK that includes all ABIs, so user who install from CI tool can use this one by default.
                 universalApk true
@@ -260,10 +260,10 @@ android {
             postprocessing {
                 // FIXME Set to true.
                 removeUnusedCode false
-                removeUnusedResources true
+                removeUnusedResources false
                 // We do not activate obfuscation as it makes it hard then to read crash reports, and it's a bit useless on an open source project :)
                 obfuscate false
-                optimizeCode true
+                optimizeCode false
                 proguardFiles 'proguard-rules.pro'
             }
             // signingConfig signingConfigs.release
